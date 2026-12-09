@@ -17,6 +17,8 @@ jobs:
         os: [macos-14, macos-15]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Select Xcode
         run: |
@@ -41,6 +43,8 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Build the .app
         run: ./scripts/build-app.sh
@@ -65,19 +69,18 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      # Публикуем ровно тот архив, который собрал job bundle:
+      # пересборка здесь давала два разных tar для одного коммита.
+      - uses: actions/download-artifact@v4
+        with:
+          name: BudsBar-app
+          path: dist
 
-      - name: Build the .app
-        run: ./scripts/build-app.sh
-
-      - name: Package
-        run: |
-          cd build
-          tar -czf BudsBar-${{ runner.os }}.tar.gz BudsBar.app
-          shasum -a 256 BudsBar-${{ runner.os }}.tar.gz > BudsBar-${{ runner.os }}.tar.gz.sha256
+      - name: Show checksums
+        run: cat dist/*.sha256
 
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            build/BudsBar-${{ runner.os }}.tar.gz
-            build/BudsBar-${{ runner.os }}.tar.gz.sha256
+            dist/BudsBar-*.tar.gz
+            dist/BudsBar-*.tar.gz.sha256

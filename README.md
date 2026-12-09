@@ -74,8 +74,12 @@ launch asks for Bluetooth permission.
 ### Homebrew
 
 ```sh
-brew install --cask budsbar
+brew install --cask Egorich-print/budsbar/budsbar
 ```
+
+The cask lives in this repository (`Casks/budsbar.rb`); it is updated together
+with each release tag. The build is ad-hoc signed and not notarized, so the
+first launch may require approval in System Settings → Privacy & Security.
 
 ## Build from source without Xcode
 

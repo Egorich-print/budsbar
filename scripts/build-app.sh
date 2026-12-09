@@ -61,9 +61,20 @@ printf 'APPL????' > "$APP/Contents/PkgInfo"
 # The plist carries a fallback for builds made outside a checkout; a build
 # from a tagged commit reports that tag, so the app in the wild says which
 # version it is.
-VERSION="$(git describe --tags --abbrev=0 2>/dev/null || true)"
-VERSION="${VERSION#v}"
-if [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+# Только тег, указывающий ровно на этот коммит: иначе сборка с HEAD
+# рапортовала бы версию последнего релиза.
+if TAG="$(git describe --tags --exact-match 2>/dev/null)"; then
+	VERSION="${TAG#v}"
+else
+	BASE="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+	SHA="$(git rev-parse --short HEAD 2>/dev/null || true)"
+	if [[ -n "$BASE" && -n "$SHA" ]]; then
+		VERSION="${BASE#v}+${SHA}"
+	else
+		VERSION=""
+	fi
+fi
+if [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)*(\+[0-9a-f]+)?$ ]]; then
 	/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" \
 		"$APP/Contents/Info.plist" >/dev/null 2>&1 || true
 	/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $VERSION" \
