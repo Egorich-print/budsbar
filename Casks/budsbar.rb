@@ -1,6 +1,6 @@
 cask "budsbar" do
-  version "0.1.4"
-  sha256 "fb4d4b8ffaef3a4165854a2b3ead99b954f8daa415f094a567f6f594b7183bda"
+  version "0.1.5"
+  sha256 "45668b60e499dcf459af84cafe83f14601f995924ec27a3d177c1571251878aa"
 
   url "https://github.com/Egorich-print/budsbar/releases/download/v#{version}/BudsBar-macOS.tar.gz"
   name "BudsBar"
