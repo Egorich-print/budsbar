@@ -14,7 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15]
+        # macos-14 отменяется GitHub без запуска шагов (образ раннера недоступен),
+        # из-за чего bundle и release не запускались вовсе.
+        os: [macos-15]
     steps:
       - uses: actions/checkout@v4
         with:
