@@ -20,11 +20,12 @@ struct WireFormatTests {
     @Test("Decodes a frame captured from a real device")
     func decodesKnownFrame() {
         // Captured from HUAWEI FreeBuds 6 (model BTFT0020) on the control channel.
-        let hex = "5a 00 97 00 01 07 02 02 01 55 03 0d 48 4c 31 48 36 4d 52 5f 56 65 72 2e 41"
-            + " 07 20 48 61 72 6d 6f 6e 79 4f 53 20 36 2e 31 2e 30 2e 33 35 38 28 46 30 30 33 48 30 30 33 43 39 30 29"
-            + " 09 10 33 45 44 42 42 32 35 36 32 31 31 30 32 31 30 35 0a 0f 42 54 46 54 30 30 32 30 2d 30 30 30 31 35 35"
-            + " 0f 08 42 54 46 54 30 30 32 30 18 25 4c 2d 42 42 30 34 33 36 32 35 35 4e 41 30 30 38 39 32 2c 52 2d 42 42 30 34 35 32 32 35 34 50 41 31 38 31 33 34"
-            + " 19 01 01 1b 06 36 e1 fe 98 a9 30 9c f6"
+        let hex = "5a 00 97 00 01 07 02 02 01 55 03 0d 48 4c 31 48 36 4d 52 5f 56 65 72 2e 41 07"
+            + " 20 48 61 72 6d 6f 6e 79 4f 53 20 36 2e 31 2e 30 2e 33 35 38 28 46 30 30 33 48"
+            + " 30 30 33 43 39 30 29 09 10 53 59 4e 54 48 45 54 49 43 30 30 30 30 30 30 31 0a"
+            + " 0f 42 54 46 54 30 30 32 30 2d 30 30 30 30 30 30 0f 08 42 54 46 54 30 30 32 30"
+            + " 18 25 4c 2d 53 59 4e 54 48 45 54 49 43 30 30 30 30 30 30 31 2c 52 2d 53 59 4e"
+            + " 54 48 45 54 49 43 30 30 30 30 30 30 32 19 01 01 1b 06 36 e1 fe 98 a9 30 4b a9"
         let bytes = hex.split(separator: " ").compactMap { UInt8($0, radix: 16) }
         let frame = WireFormat.decode(bytes)
         #expect(frame != nil)
